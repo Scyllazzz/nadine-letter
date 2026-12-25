@@ -1,26 +1,596 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fff7fa;
+  --foreground: #684b58;
+  --pink: #e8a9bf;
+  --pink-dark: #bd7894;
+  --paper: #fffdfb;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  margin: 0;
+  width: 100%;
+  min-height: 100%;
 }
 
 body {
-  background: var(--background);
+  background:
+    radial-gradient(ellipse at top, #ffe8f0 0%, transparent 65%),
+    var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+.love-book-container {
+  width: 100%;
+  height: 100svh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  justify-items: center;
+  align-items: center;
+  padding: 24px 20px 14px;
+  gap: 20px;
+  overflow: hidden;
+}
+
+.book-heading {
+  width: 100%;
+  text-align: center;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: #bd7894;
+}
+
+.book-heading h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(30px, 4vw, 48px);
+  font-weight: 400;
+  color: #684b58;
+  margin: 22px 0 12px;
+}
+
+.book-heading p {
+  font-size: 14px;
+  color: #a88e99;
+  margin: 0;
+}
+
+.book-wrapper {
+  width: 400px;
+  height: 565px;
+  max-width: 90vw;
+  max-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  flex-shrink: 0;
+  margin: 0 auto;
+}
+
+.love-flipbook {
+  margin: auto;
+}
+
+.book-page {
+  height: 100%;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  background: var(--paper);
+  border: 1px solid #f3e5e9;
+}
+
+.cover-page,
+.ending-page {
+  background: linear-gradient(145deg, #fff0f5, #f9dce7);
+}
+
+.cover-content {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 30px;
+  text-align: center;
+  color: #a85f7d;
+}
+
+.cover-content h2 {
+  font-family: Georgia, serif;
+  font-size: 38px;
+  font-weight: 400;
+  margin: 35px 0 5px;
+}
+
+.cover-content h3 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-size: 18px;
+  margin: 0;
+}
+
+.cover-content p {
+  font-size: 12px;
+  color: #a8798d;
+  line-height: 1.8;
+}
+
+.cover-small {
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-top: 8px;
+}
+
+.cover-divider {
+  width: 45px;
+  height: 1px;
+  background: #dba1b6;
+  margin: 25px 0;
+}
+
+.page-content {
+  height: 100%;
+  padding: 45px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.page-content h2 {
+  font-family: Georgia, serif;
+  font-size: 30px;
+  font-weight: 400;
+  color: #a85f7d;
+  margin: 25px 0;
+}
+
+.page-content p {
+  color: #826c76;
+  font-size: 13px;
+  line-height: 2;
+  margin: 8px 0;
+}
+
+.signature {
+  margin-top: 20px;
+  font-family: Georgia, serif;
+  font-style: italic;
+  color: #bc7895;
+}
+
+.chapter {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #bd7894;
+}
+
+.photo-placeholder {
+  height: 145px;
+  margin: 5px 0 15px;
+  border: 1px dashed #e8b6c8;
+  background: #fff2f6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #c27e9a;
+}
+
+.photo-placeholder span {
+  font-size: 26px;
+}
+
+.photo-placeholder p {
+  margin: 5px 0;
+}
+
+.photo-placeholder small {
+  font-size: 10px;
+}
+
+.love-list {
+  padding-left: 18px;
+  color: #826c76;
+  font-size: 13px;
+  line-height: 2.5;
+}
+
+.page-number {
+  position: absolute;
+  bottom: 17px;
+  right: 22px;
+  font-size: 10px;
+  color: #c69cac;
+  z-index: 2;
+}
+
+/* =================================
+   PAGE 05 - FULL INTERACTIVE BOUQUET
+================================= */
+
+.bouquet-page {
+  background:
+    radial-gradient(ellipse at 50% 44%, #fff1f6 0%, #fffdfb 76%);
+}
+
+.bouquet-page-content {
+  width: 100%;
+  height: 100%;
+  padding: 22px 16px 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bouquet-interactive {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+}
+
+.bouquet-art {
+  display: block;
+  width: min(100%, 340px);
+  max-height: calc(100% - 58px);
+  height: auto;
+  overflow: visible;
+}
+
+/* FLOWER BLOOM ANIMATION */
+
+.bouquet-flower-head {
+  opacity: 0;
+  transform: scale(0.12) rotate(-28deg);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.bouquet-interactive.is-bloomed .bouquet-flower-head {
+  animation: flowerBloom 850ms cubic-bezier(0.2, 0.85, 0.25, 1.2) both;
+  animation-delay: var(--flower-delay, 0s);
+}
+
+.bouquet-flower-sway {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.bouquet-interactive.is-bloomed .bouquet-flower-sway {
+  animation: flowerSway 4.5s ease-in-out infinite;
+  animation-delay: 850ms;
+}
+
+@keyframes flowerBloom {
+  0% {
+    opacity: 0;
+    transform: scale(0.12) rotate(-28deg);
+  }
+
+  72% {
+    opacity: 1;
+    transform: scale(1.14) rotate(5deg);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes flowerSway {
+  0%,
+  100% {
+    rotate: -2deg;
+  }
+
+  50% {
+    rotate: 2deg;
+  }
+}
+
+/* STEMS AND LEAVES */
+
+.bouquet-stems {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+}
+
+.bouquet-interactive.is-bloomed .bouquet-stems {
+  animation: stemSway 5s ease-in-out infinite;
+}
+
+.bouquet-leaves {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+.bouquet-interactive.is-bloomed .bouquet-leaves {
+  animation: leafSway 4.5s ease-in-out infinite;
+}
+
+@keyframes stemSway {
+  0%,
+  100% {
+    rotate: -1deg;
+  }
+
+  50% {
+    rotate: 1deg;
+  }
+}
+
+@keyframes leafSway {
+  0%,
+  100% {
+    rotate: -1.5deg;
+  }
+
+  50% {
+    rotate: 1.5deg;
+  }
+}
+
+/* SPARKLES */
+
+.bouquet-sparkles {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sparkle 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes sparkle {
+  from {
+    opacity: 0.4;
+    scale: 0.92;
+  }
+
+  to {
+    opacity: 1;
+    scale: 1.06;
+  }
+}
+
+/* BOUQUET WRAPPING */
+
+.bouquet-wrap {
+  transform-origin: center;
+}
+
+.bouquet-ribbon {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.bouquet-interactive.is-bloomed .bouquet-ribbon {
+  animation: ribbonSway 3.5s ease-in-out infinite;
+}
+
+@keyframes ribbonSway {
+  0%,
+  100% {
+    rotate: -1deg;
+  }
+
+  50% {
+    rotate: 1deg;
+  }
+}
+
+/* INTERACTIVE BUTTON */
+
+.bloom-button {
+  flex: 0 0 auto;
+  border: 1px solid #e8b6c8;
+  border-radius: 30px;
+  background: #fff7fa;
+  color: #a85f7d;
+  padding: 10px 24px;
+  min-height: 38px;
+  font-size: 11px;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+  transition:
+    background 250ms ease,
+    color 250ms ease,
+    transform 250ms ease,
+    box-shadow 250ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.bloom-button:hover {
+  background: #f9dce7;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 16px #bd78941c;
+}
+
+.bloom-button:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.bloom-button:focus-visible {
+  outline: 2px solid #bd7894;
+  outline-offset: 4px;
+}
+
+/* FOOTER - OUTSIDE THE BOOK */
+
+.book-footer {
+  position: static;
+  width: 100%;
+  min-height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 4px 12px;
+  color: #b49aa5;
+  font-size: 11px;
+  letter-spacing: 0.4px;
+  text-align: center;
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* MUSIC */
+
+.music-button {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid #efd1dc;
+  border-radius: 30px;
+  background: #fff;
+  color: #a85f7d;
+  padding: 11px 16px;
+  font-size: 11px;
+  cursor: pointer;
+  z-index: 50;
+  box-shadow: 0 4px 20px #bd78941a;
+}
+
+.music-button:hover {
+  background: #fff0f5;
+}
+
+/* DESKTOP */
+
+@media (min-width: 768px) {
+  .love-book-container {
+    grid-template-rows: auto 565px auto;
+    gap: 18px;
+    justify-content: center;
+  }
+
+  .book-wrapper {
+    width: 400px;
+    height: 565px;
+  }
+}
+
+/* SHORT DESKTOP */
+
+@media (max-height: 800px) and (min-width: 481px) {
+  .love-book-container {
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: 10px;
+    padding-top: 12px;
+    padding-bottom: 10px;
+  }
+
+  .book-heading h1 {
+    margin: 10px 0 8px;
+  }
+
+  .book-wrapper {
+    height: min(55svh, 500px);
+    width: min(90vw, 354px);
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+  .love-book-container {
+    padding: 20px 10px 12px;
+    gap: 10px;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+
+  .book-heading h1 {
+    font-size: 30px;
+    margin: 15px 0 10px;
+  }
+
+  .book-heading p {
+    font-size: 12px;
+  }
+
+  .book-wrapper {
+    width: 95vw;
+    height: min(62svh, 565px);
+    max-height: 100%;
+  }
+
+  .cover-content {
+    padding: 20px;
+  }
+
+  .cover-content h2 {
+    font-size: 30px;
+  }
+
+  .cover-content h3 {
+    font-size: 16px;
+  }
+
+  .page-content {
+    padding: 30px 20px;
+  }
+
+  .book-footer {
+    font-size: 10px;
+  }
+
+  .bouquet-page-content {
+    padding: 18px 10px 34px;
+  }
+
+  .bouquet-interactive {
+    gap: 10px;
+  }
+
+  .bouquet-art {
+    width: min(100%, 310px);
+    max-height: calc(100% - 52px);
+  }
+
+  .bloom-button {
+    padding: 9px 20px;
+    min-height: 36px;
+  }
+
+  .music-button {
+    bottom: 15px;
+    right: 15px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .bouquet-flower-head,
+  .bouquet-flower-sway,
+  .bouquet-stems,
+  .bouquet-leaves,
+  .bouquet-sparkles,
+  .bouquet-ribbon {
+    animation: none !important;
+  }
+
+  .bouquet-interactive.is-bloomed .bouquet-flower-head {
+    opacity: 1;
+    transform: none;
+  }
+
+  .bloom-button {
+    transition: none;
+  }
 }
