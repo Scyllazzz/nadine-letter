@@ -425,7 +425,7 @@ export default function LoveBook() {
               <h2>See You!</h2>
 
               <p>
-                Maaf yaa udah judes dan bikin kamu marah
+                Maaf yaa udah judes dan bikin moodnya jelek
               </p>
 
               <p>
