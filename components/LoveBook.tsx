@@ -1,7 +1,7 @@
 
 "use client";
 
-import { forwardRef, useRef, useState } from "react";
+import { forwardRef, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import Image from "next/image";
 import HTMLFlipBook from "react-pageflip";
@@ -185,7 +185,6 @@ function FlowerBouquet() {
           <path d="M365 105 L370 117 L382 122 L370 127 L365 139 L360 127 L348 122 L360 117Z" fill="#d69ab3" />
           <path d="M62 238 L66 247 L75 251 L66 255 L62 264 L58 255 L49 251 L58 247Z" fill="#e2a9be" />
           <path d="M344 245 L348 254 L357 258 L348 262 L344 271 L340 262 L331 258 L340 254Z" fill="#e2a9be" />
-
           <circle cx="83" cy="83" r="4" fill="#e6b2c5" />
           <circle cx="340" cy="75" r="4" fill="#e6b2c5" />
           <circle cx="28" cy="190" r="3" fill="#d69ab3" />
@@ -260,61 +259,8 @@ function FlowerBouquet() {
 }
 
 export default function LoveBook() {
-  const audioRef = useRef<HTMLAudioElement>(null);
-  const [isPlaying, setIsPlaying] = useState(false);
-
-  // Mulai musik ketika cover pertama kali diklik.
-  const startMusic = async () => {
-    const audio = audioRef.current;
-
-    if (!audio) return;
-
-    if (audio.paused) {
-      audio.volume = 0.4;
-
-      try {
-        await audio.play();
-        setIsPlaying(true);
-      } catch (error) {
-        console.error("Gagal memutar musik:", error);
-        setIsPlaying(false);
-      }
-    }
-  };
-
-  // Tombol untuk pause dan play musik.
-  const toggleMusic = async () => {
-    const audio = audioRef.current;
-
-    if (!audio) return;
-
-    if (audio.paused) {
-      try {
-        await audio.play();
-        setIsPlaying(true);
-      } catch (error) {
-        console.error("Gagal memutar musik:", error);
-        setIsPlaying(false);
-      }
-    } else {
-      audio.pause();
-      setIsPlaying(false);
-    }
-  };
-
   return (
     <main className="love-book-container">
-
-      {/* AUDIO PLAYER */}
-      <audio
-        ref={audioRef}
-        src="/kiss%20me.mp3"
-        loop
-        preload="auto"
-        onPlay={() => setIsPlaying(true)}
-        onPause={() => setIsPlaying(false)}
-      />
-
       <header className="book-heading">
         <span className="eyebrow">
           A LITTLE LETTER FOR NADINE
@@ -344,14 +290,18 @@ export default function LoveBook() {
           flippingTime={1000}
           maxShadowOpacity={0.25}
           className="love-flipbook"
+          style={{}}
+          startPage={0}
+          startZIndex={0}
+          clickEventForward={true}
+          useMouseEvents={true}
+          swipeDistance={30}
+          showPageCorners={true}
+          disableFlipByClick={false}
         >
-          {/* PAGE 01 - COVER */}
+          {/* PAGE 01 */}
           <Page className="cover-page">
-            <div
-              className="cover-content"
-              onClick={startMusic}
-              style={{ cursor: "pointer" }}
-            >
+            <div className="cover-content">
               <HuskyIcon size={76} />
 
               <span className="cover-small">
@@ -402,6 +352,7 @@ export default function LoveBook() {
             <div className="page-content">
               <h2>Hi, Nadine!</h2>
 
+              {/* PHOTO: KISS ME */}
               <div
                 className="photo-placeholder memory-photo"
                 style={{
@@ -490,17 +441,6 @@ export default function LoveBook() {
           </Page>
         </HTMLFlipBook>
       </section>
-
-      {/* MUSIC CONTROL */}
-      <button
-        type="button"
-        className="music-button"
-        onClick={toggleMusic}
-        aria-label={isPlaying ? "Pause music" : "Play music"}
-      >
-        <span>{isPlaying ? "♫" : "♪"}</span>
-        <span>{isPlaying ? "Pause Music" : "Play Music"}</span>
-      </button>
 
       <footer className="book-footer">
         Made with love © 2026 by Owen
