@@ -1,25 +1,72 @@
+
 "use client";
 
-import { useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Music2, Pause, Play } from "lucide-react";
 
 export default function MusicPlayer() {
   const audioRef = useRef<HTMLAudioElement>(null);
   const [playing, setPlaying] = useState(false);
 
-  async function toggleMusic() {
-    if (!audioRef.current) return;
+  const startMusic = useCallback(async () => {
+    const audio = audioRef.current;
+    if (!audio) return;
 
-    if (playing) {
-      audioRef.current.pause();
+    try {
+      await audio.play();
+      setPlaying(true);
+    } catch (error) {
       setPlaying(false);
-    } else {
+      console.log("Autoplay belum diizinkan oleh browser:", error);
+    }
+  }, []);
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    // Coba autoplay ketika halaman pertama kali dibuka.
+    const tryAutoplay = async () => {
       try {
-        await audioRef.current.play();
+        await audio.play();
         setPlaying(true);
       } catch {
-        setPlaying(false);
+        // Browser memblokir autoplay.
+        // Tunggu interaksi pertama pengunjung.
       }
+    };
+
+    const playAfterInteraction = () => {
+      void startMusic();
+
+      window.removeEventListener("pointerdown", playAfterInteraction);
+      window.removeEventListener("keydown", playAfterInteraction);
+      window.removeEventListener("touchstart", playAfterInteraction);
+    };
+
+    // Pasang fallback sebelum mencoba autoplay.
+    window.addEventListener("pointerdown", playAfterInteraction);
+    window.addEventListener("keydown", playAfterInteraction);
+    window.addEventListener("touchstart", playAfterInteraction);
+
+    void tryAutoplay();
+
+    return () => {
+      window.removeEventListener("pointerdown", playAfterInteraction);
+      window.removeEventListener("keydown", playAfterInteraction);
+      window.removeEventListener("touchstart", playAfterInteraction);
+    };
+  }, [startMusic]);
+
+  async function toggleMusic() {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    if (!audio.paused) {
+      audio.pause();
+      setPlaying(false);
+    } else {
+      await startMusic();
     }
   }
 
@@ -27,14 +74,15 @@ export default function MusicPlayer() {
     <>
       <audio
         ref={audioRef}
-        src="/music/background.mp3"
+        src="/kiss%20me.mp3"
         loop
-        onEnded={() => setPlaying(false)}
-        onPause={() => setPlaying(false)}
+        preload="auto"
         onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
       />
 
       <button
+        type="button"
         onClick={toggleMusic}
         className="music-button"
         aria-label={playing ? "Pause music" : "Play music"}
